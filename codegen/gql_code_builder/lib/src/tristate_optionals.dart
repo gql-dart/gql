@@ -103,7 +103,7 @@ Code _serializerBody(
   }
 
   for (final field in fields) {
-    final isOptionalValue = _isValue(field.returns!);
+    final isOptionalValue = isTristateValue(field.returns!);
     final statements = <Code>[];
 
     if (isOptionalValue) {
@@ -173,7 +173,7 @@ String _generateFieldDeserializers(
 ) =>
     fields.map((field) {
       var type = field.returns!;
-      final isWrappedValue = _isValue(type);
+      final isWrappedValue = isTristateValue(type);
       if (isWrappedValue) {
         type = (type as TypeReference).types.first;
       }
@@ -290,7 +290,7 @@ String newPresentValueConstructorInvocation(
   return "$prefixedRef(${value.code})";
 }
 
-bool _isValue(Reference ref) {
+bool isTristateValue(Reference ref) {
   if (ref is! TypeReference) return false;
 
   return ref.symbol == valueTypeRef.symbol && ref.url == valueTypeRef.url;

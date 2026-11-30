@@ -58,9 +58,9 @@ abstract class GReviewInput
 
   factory GReviewInput.create({
     required int stars,
-    required _i1.Value<String> commentary,
-    required _i1.Value<GColorInput> favorite_color,
-    required _i1.Value<BuiltList<DateTime?>> seenOn,
+    _i1.Value<String> commentary = const _i1.AbsentValue(),
+    _i1.Value<GColorInput> favorite_color = const _i1.AbsentValue(),
+    _i1.Value<BuiltList<DateTime?>> seenOn = const _i1.AbsentValue(),
   }) =>
       GReviewInput((b) => b
         ..stars = stars
@@ -177,7 +177,7 @@ abstract class GCustomFieldInput
 
   factory GCustomFieldInput.create({
     required String id,
-    required _i1.Value<_i3.CustomField> customField,
+    _i1.Value<_i3.CustomField> customField = const _i1.AbsentValue(),
   }) =>
       GCustomFieldInput((b) => b
         ..id = id

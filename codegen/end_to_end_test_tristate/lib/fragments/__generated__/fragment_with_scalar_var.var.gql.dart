@@ -23,7 +23,7 @@ abstract class GPostsWithFixedVariableVars
       _$GPostsWithFixedVariableVars;
 
   factory GPostsWithFixedVariableVars.create(
-          {required _i1.Value<_i2.GJson> filter}) =>
+          {_i1.Value<_i2.GJson> filter = const _i1.AbsentValue()}) =>
       GPostsWithFixedVariableVars((b) => b..filter = filter);
 
   static void _initializeBuilder(GPostsWithFixedVariableVarsBuilder b) =>

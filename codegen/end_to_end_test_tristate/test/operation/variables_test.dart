@@ -18,6 +18,23 @@ void main() {
     });
   });
 
+  test('create factories omit absent values and serialize explicit nulls', () {
+    final review = GReviewInput.create(stars: 5);
+
+    expect(GCreateReviewVars.create(review: review).toJson(), {
+      'review': {'stars': 5},
+    });
+    expect(
+      GCreateReviewVars.create(
+              review: review, episode: const Value.present(null))
+          .toJson(),
+      {
+        'episode': null,
+        'review': {'stars': 5},
+      },
+    );
+  });
+
   group("Complex Args", () {
     final args = GCreateReviewVars((b) => b
       ..episode = Value.present(GEpisode.EMPIRE)
