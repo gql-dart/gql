@@ -26,7 +26,8 @@ Constructor builtCreateConstructor({
   final factoryParameters = filteredGetters.map((g) {
     final type = g.returns! as TypeReference;
     final isNullable = type.isNullable ?? false;
-    final isTristate = isTristateValue(type);
+    // Generated wrappers have a type argument. A scalar override can use raw Value.
+    final isTristate = isTristateValue(type) && type.types.length == 1;
 
     return Parameter(
       (b) => b
