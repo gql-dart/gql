@@ -3,6 +3,7 @@ import "package:code_builder/code_builder.dart";
 import "package:gql/ast.dart";
 import "package:gql_code_builder/source.dart";
 import "package:gql_code_builder/src/common.dart";
+import "package:gql_code_builder/src/tristate_optionals.dart";
 
 Constructor builtCreateConstructor({
   required String name,
@@ -23,14 +24,19 @@ Constructor builtCreateConstructor({
 
   // Create parameters for the factory constructor
   final factoryParameters = filteredGetters.map((g) {
-    final isNullable = (g.returns! as TypeReference).isNullable ?? false;
+    final type = g.returns! as TypeReference;
+    final isNullable = type.isNullable ?? false;
+    // Generated wrappers have a type argument. A scalar override can use raw Value.
+    final isTristate = isTristateValue(type) && type.types.length == 1;
 
     return Parameter(
       (b) => b
         ..name = g.name!
         ..named = true
-        ..required = !isNullable
-        ..type = g.returns,
+        ..required = !isNullable && !isTristate
+        ..defaultTo =
+            isTristate ? absentValueConstructorInvocation().code : null
+        ..type = type,
     );
   });
 

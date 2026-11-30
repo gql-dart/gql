@@ -22,9 +22,9 @@ abstract class GReviewWithDateVars
       _$GReviewWithDateVars;
 
   factory GReviewWithDateVars.create({
-    required _i1.Value<_i2.GEpisode> episode,
+    _i1.Value<_i2.GEpisode> episode = const _i1.AbsentValue(),
     required _i2.GReviewInput review,
-    required _i1.Value<DateTime> createdAt,
+    _i1.Value<DateTime> createdAt = const _i1.AbsentValue(),
   }) =>
       GReviewWithDateVars((b) => b
         ..episode = episode

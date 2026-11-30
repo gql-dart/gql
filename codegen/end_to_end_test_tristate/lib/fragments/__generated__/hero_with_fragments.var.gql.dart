@@ -19,7 +19,8 @@ abstract class GHeroWithFragmentsVars
           [void Function(GHeroWithFragmentsVarsBuilder b) updates]) =
       _$GHeroWithFragmentsVars;
 
-  factory GHeroWithFragmentsVars.create({required _i1.Value<int> first}) =>
+  factory GHeroWithFragmentsVars.create(
+          {_i1.Value<int> first = const _i1.AbsentValue()}) =>
       GHeroWithFragmentsVars((b) => b..first = first);
 
   static void _initializeBuilder(GHeroWithFragmentsVarsBuilder b) =>

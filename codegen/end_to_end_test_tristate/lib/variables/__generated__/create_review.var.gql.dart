@@ -22,7 +22,7 @@ abstract class GCreateReviewVars
       _$GCreateReviewVars;
 
   factory GCreateReviewVars.create({
-    required _i1.Value<_i2.GEpisode> episode,
+    _i1.Value<_i2.GEpisode> episode = const _i1.AbsentValue(),
     required _i2.GReviewInput review,
   }) =>
       GCreateReviewVars((b) => b
