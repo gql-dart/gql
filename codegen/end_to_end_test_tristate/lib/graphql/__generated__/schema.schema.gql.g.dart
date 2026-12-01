@@ -425,6 +425,107 @@ class GColorInputBuilder implements Builder<GColorInput, GColorInputBuilder> {
   }
 }
 
+class _$GColorPaletteInput extends GColorPaletteInput {
+  @override
+  final _i1.Value<BuiltList<GColorInput>> colors;
+  @override
+  final _i1.Value<BuiltList<BuiltList<GColorInput>>> grid;
+
+  factory _$GColorPaletteInput(
+          [void Function(GColorPaletteInputBuilder)? updates]) =>
+      (GColorPaletteInputBuilder()..update(updates))._build();
+
+  _$GColorPaletteInput._({required this.colors, required this.grid})
+      : super._();
+  @override
+  GColorPaletteInput rebuild(
+          void Function(GColorPaletteInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GColorPaletteInputBuilder toBuilder() =>
+      GColorPaletteInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GColorPaletteInput &&
+        colors == other.colors &&
+        grid == other.grid;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, colors.hashCode);
+    _$hash = $jc(_$hash, grid.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GColorPaletteInput')
+          ..add('colors', colors)
+          ..add('grid', grid))
+        .toString();
+  }
+}
+
+class GColorPaletteInputBuilder
+    implements Builder<GColorPaletteInput, GColorPaletteInputBuilder> {
+  _$GColorPaletteInput? _$v;
+
+  _i1.Value<BuiltList<GColorInput>>? _colors;
+  _i1.Value<BuiltList<GColorInput>>? get colors => _$this._colors;
+  set colors(_i1.Value<BuiltList<GColorInput>>? colors) =>
+      _$this._colors = colors;
+
+  _i1.Value<BuiltList<BuiltList<GColorInput>>>? _grid;
+  _i1.Value<BuiltList<BuiltList<GColorInput>>>? get grid => _$this._grid;
+  set grid(_i1.Value<BuiltList<BuiltList<GColorInput>>>? grid) =>
+      _$this._grid = grid;
+
+  GColorPaletteInputBuilder() {
+    GColorPaletteInput._initializeBuilder(this);
+  }
+
+  GColorPaletteInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _colors = $v.colors;
+      _grid = $v.grid;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GColorPaletteInput other) {
+    _$v = other as _$GColorPaletteInput;
+  }
+
+  @override
+  void update(void Function(GColorPaletteInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GColorPaletteInput build() => _build();
+
+  _$GColorPaletteInput _build() {
+    final _$result = _$v ??
+        _$GColorPaletteInput._(
+          colors: BuiltValueNullFieldError.checkNotNull(
+              colors, r'GColorPaletteInput', 'colors'),
+          grid: BuiltValueNullFieldError.checkNotNull(
+              grid, r'GColorPaletteInput', 'grid'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
 class _$GPostLikesInput extends GPostLikesInput {
   @override
   final String id;

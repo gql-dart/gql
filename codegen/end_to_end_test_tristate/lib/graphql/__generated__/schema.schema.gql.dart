@@ -347,6 +347,105 @@ final class GColorInputSerializer extends StructuredSerializer<GColorInput> {
   }
 }
 
+abstract class GColorPaletteInput
+    implements Built<GColorPaletteInput, GColorPaletteInputBuilder> {
+  GColorPaletteInput._();
+
+  factory GColorPaletteInput(
+          [void Function(GColorPaletteInputBuilder b) updates]) =
+      _$GColorPaletteInput;
+
+  factory GColorPaletteInput.create({
+    required _i1.Value<BuiltList<GColorInput>> colors,
+    required _i1.Value<BuiltList<BuiltList<GColorInput>>> grid,
+  }) =>
+      GColorPaletteInput((b) => b
+        ..colors = colors
+        ..grid = grid);
+
+  static void _initializeBuilder(GColorPaletteInputBuilder b) => b
+    ..colors = const _i1.AbsentValue()
+    ..grid = const _i1.AbsentValue();
+
+  _i1.Value<BuiltList<GColorInput>> get colors;
+  _i1.Value<BuiltList<BuiltList<GColorInput>>> get grid;
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GColorPaletteInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GColorPaletteInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GColorPaletteInput.serializer,
+        json,
+      );
+
+  @BuiltValueSerializer(custom: true, serializeNulls: true)
+  static Serializer<GColorPaletteInput> get serializer =>
+      GColorPaletteInputSerializer();
+}
+
+final class GColorPaletteInputSerializer
+    extends StructuredSerializer<GColorPaletteInput> {
+  final String wireName = 'GColorPaletteInput';
+
+  final Iterable<Type> types = const [GColorPaletteInput, _$GColorPaletteInput];
+
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    GColorPaletteInput object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = <Object?>[];
+    final _$colorsvalue = object.colors;
+    if (_$colorsvalue case _i1.PresentValue(value: final _$value)) {
+      result.add('colors');
+      result.add(serializers.serialize(_$value,
+          specifiedType: const FullType(BuiltList, [FullType(GColorInput)])));
+    }
+    final _$gridvalue = object.grid;
+    if (_$gridvalue case _i1.PresentValue(value: final _$value)) {
+      result.add('grid');
+      result.add(serializers.serialize(_$value,
+          specifiedType: const FullType(BuiltList, [
+            FullType(BuiltList, [FullType(GColorInput)])
+          ])));
+    }
+    return result;
+  }
+
+  GColorPaletteInput deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final builder = GColorPaletteInputBuilder();
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'colors':
+          var _$fieldValue = serializers.deserialize(value,
+                  specifiedType:
+                      const FullType(BuiltList, [FullType(GColorInput)]))
+              as BuiltList<GColorInput>;
+          builder.colors = _i1.PresentValue(_$fieldValue);
+          break;
+        case 'grid':
+          var _$fieldValue = serializers.deserialize(value,
+              specifiedType: const FullType(BuiltList, [
+                FullType(BuiltList, [FullType(GColorInput)])
+              ])) as BuiltList<BuiltList<GColorInput>>;
+          builder.grid = _i1.PresentValue(_$fieldValue);
+          break;
+      }
+    }
+    return builder.build();
+  }
+}
+
 abstract class GPostLikesInput
     implements Built<GPostLikesInput, GPostLikesInputBuilder> {
   GPostLikesInput._();
