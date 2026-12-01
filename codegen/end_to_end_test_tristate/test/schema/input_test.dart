@@ -1,4 +1,5 @@
 import 'package:gql_tristate_value/gql_tristate_value.dart';
+import 'package:end_to_end_test_tristate/custom_field.dart';
 import "package:test/test.dart";
 
 import 'package:end_to_end_test_tristate/graphql/__generated__/schema.schema.gql.dart';
@@ -32,6 +33,14 @@ void main() {
       };
       expect(input.toJson(), equals(json));
       expect(GReviewInput.fromJson(json), equals(input));
+    });
+
+    test('deserializes required custom scalars', () {
+      final input = GRequiredScalarsInput((b) => b
+        ..customField = CustomField('hi', 4.5, {'key': 'value'})
+        ..json.value = '{"key":"value"}');
+
+      expect(GRequiredScalarsInput.fromJson(input.toJson()), equals(input));
     });
   });
 }
