@@ -890,6 +890,30 @@ const CustomFieldInput = _i1.InputObjectTypeDefinitionNode(
     ),
   ],
 );
+const RequiredScalarsInput = _i1.InputObjectTypeDefinitionNode(
+  name: _i1.NameNode(value: 'RequiredScalarsInput'),
+  directives: [],
+  fields: [
+    _i1.InputValueDefinitionNode(
+      name: _i1.NameNode(value: 'customField'),
+      directives: [],
+      type: _i1.NamedTypeNode(
+        name: _i1.NameNode(value: 'CustomField'),
+        isNonNull: true,
+      ),
+      defaultValue: null,
+    ),
+    _i1.InputValueDefinitionNode(
+      name: _i1.NameNode(value: 'json'),
+      directives: [],
+      type: _i1.NamedTypeNode(
+        name: _i1.NameNode(value: 'Json'),
+        isNonNull: true,
+      ),
+      defaultValue: null,
+    ),
+  ],
+);
 const ColorInput = _i1.InputObjectTypeDefinitionNode(
   name: _i1.NameNode(value: 'ColorInput'),
   directives: [],
@@ -1167,6 +1191,7 @@ const document = _i1.DocumentNode(definitions: [
   Review,
   ReviewInput,
   CustomFieldInput,
+  RequiredScalarsInput,
   ColorInput,
   Starship,
   Post,

@@ -257,6 +257,93 @@ final class GCustomFieldInputSerializer
   }
 }
 
+abstract class GRequiredScalarsInput
+    implements Built<GRequiredScalarsInput, GRequiredScalarsInputBuilder> {
+  GRequiredScalarsInput._();
+
+  factory GRequiredScalarsInput(
+          [void Function(GRequiredScalarsInputBuilder b) updates]) =
+      _$GRequiredScalarsInput;
+
+  factory GRequiredScalarsInput.create({
+    required _i3.CustomField customField,
+    required GJson json,
+  }) =>
+      GRequiredScalarsInput((b) => b
+        ..customField = customField
+        ..json = json.toBuilder());
+
+  _i3.CustomField get customField;
+  GJson get json;
+  Map<String, dynamic> toJson() => (_i2.serializers.serializeWith(
+        GRequiredScalarsInput.serializer,
+        this,
+      ) as Map<String, dynamic>);
+
+  static GRequiredScalarsInput? fromJson(Map<String, dynamic> json) =>
+      _i2.serializers.deserializeWith(
+        GRequiredScalarsInput.serializer,
+        json,
+      );
+
+  @BuiltValueSerializer(custom: true, serializeNulls: true)
+  static Serializer<GRequiredScalarsInput> get serializer =>
+      GRequiredScalarsInputSerializer();
+}
+
+final class GRequiredScalarsInputSerializer
+    extends StructuredSerializer<GRequiredScalarsInput> {
+  final String wireName = 'GRequiredScalarsInput';
+
+  final Iterable<Type> types = const [
+    GRequiredScalarsInput,
+    _$GRequiredScalarsInput
+  ];
+
+  Iterable<Object?> serialize(
+    Serializers serializers,
+    GRequiredScalarsInput object, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final result = <Object?>[];
+    result.add('customField');
+    result.add(serializers.serialize(object.customField,
+        specifiedType: const FullType(_i3.CustomField)));
+    result.add('json');
+    result.add(serializers.serialize(object.json,
+        specifiedType: const FullType(GJson)));
+    return result;
+  }
+
+  GRequiredScalarsInput deserialize(
+    Serializers serializers,
+    Iterable<Object?> serialized, {
+    FullType specifiedType = FullType.unspecified,
+  }) {
+    final builder = GRequiredScalarsInputBuilder();
+    final iterator = serialized.iterator;
+    while (iterator.moveNext()) {
+      final key = iterator.current as String;
+      iterator.moveNext();
+      final Object? value = iterator.current;
+      switch (key) {
+        case 'customField':
+          var _$fieldValue = serializers.deserialize(value,
+                  specifiedType: const FullType(_i3.CustomField))
+              as _i3.CustomField;
+          builder.customField = _$fieldValue;
+          break;
+        case 'json':
+          var _$fieldValue = serializers.deserialize(value,
+              specifiedType: const FullType(GJson)) as GJson;
+          builder.json.replace(_$fieldValue);
+          break;
+      }
+    }
+    return builder.build();
+  }
+}
+
 abstract class GColorInput implements Built<GColorInput, GColorInputBuilder> {
   GColorInput._();
 

@@ -84,6 +84,7 @@ import 'package:end_to_end_test_tristate/graphql/__generated__/schema.schema.gql
         GLengthUnit,
         GPostFavoritesInput,
         GPostLikesInput,
+        GRequiredScalarsInput,
         GReviewInput;
 import 'package:end_to_end_test_tristate/interfaces/__generated__/hero_for_episode.data.gql.dart';
 import 'package:end_to_end_test_tristate/interfaces/__generated__/hero_for_episode.req.gql.dart'
@@ -214,6 +215,7 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GPostsWithFixedVariableData_posts,
   GPostsWithFixedVariableData_posts_favoritedUsers,
   GPostsWithFixedVariableVars,
+  GRequiredScalarsInput,
   GReviewInput,
   GReviewWithDate,
   GReviewWithDateData,

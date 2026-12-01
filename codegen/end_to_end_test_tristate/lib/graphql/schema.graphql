@@ -164,6 +164,11 @@ input CustomFieldInput {
   customField: CustomField
 }
 
+input RequiredScalarsInput {
+  customField: CustomField!
+  json: Json!
+}
+
 # The input object sent when passing in a color
 input ColorInput {
   red: Int!

@@ -320,6 +320,116 @@ class GCustomFieldInputBuilder
   }
 }
 
+class _$GRequiredScalarsInput extends GRequiredScalarsInput {
+  @override
+  final _i3.CustomField customField;
+  @override
+  final GJson json;
+
+  factory _$GRequiredScalarsInput(
+          [void Function(GRequiredScalarsInputBuilder)? updates]) =>
+      (GRequiredScalarsInputBuilder()..update(updates))._build();
+
+  _$GRequiredScalarsInput._({required this.customField, required this.json})
+      : super._();
+  @override
+  GRequiredScalarsInput rebuild(
+          void Function(GRequiredScalarsInputBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  GRequiredScalarsInputBuilder toBuilder() =>
+      GRequiredScalarsInputBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is GRequiredScalarsInput &&
+        customField == other.customField &&
+        json == other.json;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, customField.hashCode);
+    _$hash = $jc(_$hash, json.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'GRequiredScalarsInput')
+          ..add('customField', customField)
+          ..add('json', json))
+        .toString();
+  }
+}
+
+class GRequiredScalarsInputBuilder
+    implements Builder<GRequiredScalarsInput, GRequiredScalarsInputBuilder> {
+  _$GRequiredScalarsInput? _$v;
+
+  _i3.CustomField? _customField;
+  _i3.CustomField? get customField => _$this._customField;
+  set customField(_i3.CustomField? customField) =>
+      _$this._customField = customField;
+
+  GJsonBuilder? _json;
+  GJsonBuilder get json => _$this._json ??= GJsonBuilder();
+  set json(GJsonBuilder? json) => _$this._json = json;
+
+  GRequiredScalarsInputBuilder();
+
+  GRequiredScalarsInputBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _customField = $v.customField;
+      _json = $v.json.toBuilder();
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(GRequiredScalarsInput other) {
+    _$v = other as _$GRequiredScalarsInput;
+  }
+
+  @override
+  void update(void Function(GRequiredScalarsInputBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  GRequiredScalarsInput build() => _build();
+
+  _$GRequiredScalarsInput _build() {
+    _$GRequiredScalarsInput _$result;
+    try {
+      _$result = _$v ??
+          _$GRequiredScalarsInput._(
+            customField: BuiltValueNullFieldError.checkNotNull(
+                customField, r'GRequiredScalarsInput', 'customField'),
+            json: json.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'json';
+        json.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+            r'GRequiredScalarsInput', _$failedField, e.toString());
+      }
+      rethrow;
+    }
+    replace(_$result);
+    return _$result;
+  }
+}
+
 class _$GColorInput extends GColorInput {
   @override
   final int red;

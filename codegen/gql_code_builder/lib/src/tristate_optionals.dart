@@ -186,11 +186,16 @@ String _generateFieldDeserializers(
       final typeDefNode =
           getTypeDefinitionNode(schemaSource.document, originalSymbolName);
 
+      final isTypeOverride = typeOverrides.values.any(
+        (override) =>
+            override.symbol == type.symbol && override.url == type.url,
+      );
+
       //TODO this feels flaky, find a better way
       final isBuilder = type.url != null &&
           !isWrappedValue &&
-          (typeDefNode is! ScalarTypeDefinitionNode &&
-              typeDefNode is! EnumTypeDefinitionNode);
+          !isTypeOverride &&
+          typeDefNode is! EnumTypeDefinitionNode;
 
       const fieldNameVariableName = "_\$fieldValue";
 
