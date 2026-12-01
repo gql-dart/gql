@@ -923,6 +923,39 @@ const ColorInput = _i1.InputObjectTypeDefinitionNode(
     ),
   ],
 );
+const ColorPaletteInput = _i1.InputObjectTypeDefinitionNode(
+  name: _i1.NameNode(value: 'ColorPaletteInput'),
+  directives: [],
+  fields: [
+    _i1.InputValueDefinitionNode(
+      name: _i1.NameNode(value: 'colors'),
+      directives: [],
+      type: _i1.ListTypeNode(
+        type: _i1.NamedTypeNode(
+          name: _i1.NameNode(value: 'ColorInput'),
+          isNonNull: true,
+        ),
+        isNonNull: false,
+      ),
+      defaultValue: null,
+    ),
+    _i1.InputValueDefinitionNode(
+      name: _i1.NameNode(value: 'grid'),
+      directives: [],
+      type: _i1.ListTypeNode(
+        type: _i1.ListTypeNode(
+          type: _i1.NamedTypeNode(
+            name: _i1.NameNode(value: 'ColorInput'),
+            isNonNull: true,
+          ),
+          isNonNull: true,
+        ),
+        isNonNull: false,
+      ),
+      defaultValue: null,
+    ),
+  ],
+);
 const Starship = _i1.ObjectTypeDefinitionNode(
   name: _i1.NameNode(value: 'Starship'),
   directives: [],
@@ -1168,6 +1201,7 @@ const document = _i1.DocumentNode(definitions: [
   ReviewInput,
   CustomFieldInput,
   ColorInput,
+  ColorPaletteInput,
   Starship,
   Post,
   PostLikes,

@@ -1,3 +1,4 @@
+import 'package:built_collection/built_collection.dart';
 import 'package:gql_tristate_value/gql_tristate_value.dart';
 import "package:test/test.dart";
 
@@ -32,6 +33,20 @@ void main() {
       };
       expect(input.toJson(), equals(json));
       expect(GReviewInput.fromJson(json), equals(input));
+    });
+
+    test('deserializes nullable lists of input objects', () {
+      final color = GColorInput((b) => b
+        ..red = 1
+        ..green = 2
+        ..blue = 3);
+      final input = GColorPaletteInput((b) => b
+        ..colors = Value.present(BuiltList([color]))
+        ..grid = Value.present(BuiltList([
+          BuiltList<GColorInput>([color])
+        ])));
+
+      expect(GColorPaletteInput.fromJson(input.toJson()), equals(input));
     });
   });
 }

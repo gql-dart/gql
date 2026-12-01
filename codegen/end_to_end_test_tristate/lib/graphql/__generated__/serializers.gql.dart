@@ -77,6 +77,7 @@ import 'package:end_to_end_test_tristate/fragments/__generated__/multiple_fragme
 import 'package:end_to_end_test_tristate/graphql/__generated__/schema.schema.gql.dart'
     show
         GColorInput,
+        GColorPaletteInput,
         GCustomFieldInput,
         GEpisode,
         GISODate,
@@ -137,6 +138,20 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   ..add(GheroFieldsFragmentData.serializer)
   ..add(GheroFieldsFragmentData__asHuman_friends.serializer)
   ..add(GhumanFieldsFragmentData_friends.serializer)
+  ..addBuilderFactory(
+    const FullType(BuiltList, [FullType(GColorInput)]),
+    () => ListBuilder<GColorInput>(),
+  )
+  ..addBuilderFactory(
+    const FullType(BuiltList, [
+      FullType(BuiltList, [FullType(GColorInput)]),
+    ]),
+    () => ListBuilder<BuiltList<GColorInput>>(),
+  )
+  ..addBuilderFactory(
+    const FullType(BuiltList, [FullType(DateTime)]),
+    () => ListBuilder<DateTime>(),
+  )
   ..addPlugin(StandardJsonPlugin());
 @SerializersFor([
   GAliasedHero,
@@ -145,6 +160,7 @@ final SerializersBuilder _serializersBuilder = _$serializers.toBuilder()
   GAliasedHeroData_jediHero,
   GAliasedHeroVars,
   GColorInput,
+  GColorPaletteInput,
   GCreateCustomField,
   GCreateCustomFieldData,
   GCreateCustomFieldVars,

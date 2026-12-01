@@ -171,6 +171,11 @@ input ColorInput {
   blue: Int!
 }
 
+input ColorPaletteInput {
+  colors: [ColorInput!]
+  grid: [[ColorInput!]!]
+}
+
 type Starship {
   # The ID of the starship
   id: ID!
