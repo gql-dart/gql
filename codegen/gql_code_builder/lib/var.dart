@@ -23,48 +23,52 @@ Library buildVarLibrary(
 
   final operationVarClasses = docSource.document.definitions
       .whereType<OperationDefinitionNode>()
-      .map((op) => builtClass(
+      .map((op) {
+    final getters = op.variableDefinitions.map((node) {
+      final getter = buildOptionalGetter(
+        nameNode: node.variable.name,
+        typeNode: node.type,
+        schemaSource: schemaSource,
+        typeOverrides: typeOverrides,
+        useTriStateValueForNullableTypes: useTriStateValueForNullableTypes,
+      );
+      final defaultValue = node.defaultValue?.value;
+      if (node.type.isNonNull &&
+          defaultValue != null &&
+          defaultValue is! NullValueNode) {
+        // The outer Dart type represents omission. The operation still
+        // requires a non-null value whenever the variable is sent.
+        final type = getter.returns! as TypeReference;
+        return getter.rebuild(
+          (b) => b.returns = type.rebuild((b) => b.isNullable = true),
+        );
+      }
+      return getter;
+    }).toList();
+    return builtClass(
+      name: "${op.name!.value}Vars",
+      getters: getters,
+      hasCustomSerializer: hasCustomSerializer,
+      constructors: [
+        if (generateVarsCreateFactories)
+          builtCreateConstructor(
             name: "${op.name!.value}Vars",
-            getters: op.variableDefinitions.map<Method>(
-              (node) => buildOptionalGetter(
-                nameNode: node.variable.name,
-                typeNode: node.type,
-                schemaSource: schemaSource,
-                typeOverrides: typeOverrides,
-                useTriStateValueForNullableTypes:
-                    useTriStateValueForNullableTypes,
-              ),
-            ),
-            hasCustomSerializer: hasCustomSerializer,
-            constructors: [
-              if (generateVarsCreateFactories)
-                builtCreateConstructor(
-                  name: "${op.name!.value}Vars",
-                  getters: op.variableDefinitions.map<Method>(
-                    (node) => buildOptionalGetter(
-                      nameNode: node.variable.name,
-                      typeNode: node.type,
-                      schemaSource: schemaSource,
-                      typeOverrides: typeOverrides,
-                      useTriStateValueForNullableTypes:
-                          useTriStateValueForNullableTypes,
-                    ),
-                  ),
-                  schemaSource: schemaSource,
-                  typeOverrides: typeOverrides,
-                ),
-            ],
-            initializers: switch (useTriStateValueForNullableTypes) {
-              TriStateValueConfig.onAllNullableFields =>
-                _varClassValueInitializers(op),
-              TriStateValueConfig.never => {},
-            },
-            methods: [
-              if (hasCustomSerializer)
-                nullAwareJsonSerializerField(op, "G${op.name!.value}Vars"),
-            ],
-          ))
-      .toList();
+            getters: getters,
+            schemaSource: schemaSource,
+            typeOverrides: typeOverrides,
+          ),
+      ],
+      initializers: switch (useTriStateValueForNullableTypes) {
+        TriStateValueConfig.onAllNullableFields =>
+          _varClassValueInitializers(op),
+        TriStateValueConfig.never => {},
+      },
+      methods: [
+        if (hasCustomSerializer)
+          nullAwareJsonSerializerField(op, "G${op.name!.value}Vars"),
+      ],
+    );
+  }).toList();
 
   Map<String, FragmentDefinitionNode> _fragmentMap(SourceNode source) => {
         for (final def
@@ -126,6 +130,7 @@ Library buildVarLibrary(
               op,
               schemaSource,
               typeOverrides,
+              omitUnwrappedNulls: true,
             ),
           for (final frag in fragmentVarClasses)
             nullAwareJsonSerializerClass(
