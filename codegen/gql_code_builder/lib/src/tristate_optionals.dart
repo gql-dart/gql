@@ -32,8 +32,9 @@ Method nullAwareJsonSerializerField(Node op, String className) =>
 Class nullAwareJsonSerializerClass(
   Class base,
   SourceNode schemaSource,
-  Map<String, Reference> typeOverrides,
-) =>
+  Map<String, Reference> typeOverrides, {
+  bool omitUnwrappedNulls = false,
+}) =>
     Class((b) => b
       ..name = "${base.name}Serializer"
       ..modifier = ClassModifier.final$
@@ -71,7 +72,7 @@ Class nullAwareJsonSerializerClass(
             ..named = true
             ..type = refer("FullType", "package:built_value/serializer.dart")
             ..defaultTo = Code("FullType.unspecified")))
-          ..body = _serializerBody(base, schemaSource, typeOverrides)),
+          ..body = _serializerBody(base, omitUnwrappedNulls)),
         Method((b) => b
           ..name = "deserialize"
           ..returns = refer(base.name)
@@ -90,8 +91,7 @@ Class nullAwareJsonSerializerClass(
           ..body = _deserializerBody(base, schemaSource, typeOverrides)),
       ]));
 
-Code _serializerBody(
-    Class base, SourceNode schemaSource, Map<String, Reference> typeOverrides) {
+Code _serializerBody(Class base, bool omitUnwrappedNulls) {
   final vars = <Code>[];
 
   final fields = base.methods
@@ -120,9 +120,17 @@ Code _serializerBody(
           "result.add(serializers.serialize(_\$value, specifiedType: const ${_generateFullType(realType, allocate)}));"));
       statements.add(Code("}"));
     } else {
+      final type = field.returns! as TypeReference;
+      final omitNull = omitUnwrappedNulls && type.isNullable == true;
+      if (omitNull) {
+        statements.add(Code("if (object.${field.name} != null) {"));
+      }
       statements.add(Code("result.add('${_getWireName(field)}');"));
       statements.add(Code.scope((allocate) =>
-          "result.add(serializers.serialize(object.${field.name}, specifiedType: const ${_generateFullType(field.returns as TypeReference, allocate)}));"));
+          "result.add(serializers.serialize(object.${field.name}, specifiedType: const ${_generateFullType(type, allocate)}));"));
+      if (omitNull) {
+        statements.add(Code("}"));
+      }
     }
     vars.add(Block.of(statements));
   }
