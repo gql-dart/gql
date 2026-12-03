@@ -222,12 +222,19 @@ Map<String, SourceSelections> fragmentSelectionsForField(
     if (sourceSelections.url == null) continue;
 
     if (superName.contains("__as")) {
-      final baseFragmentName = superName.split("__as").first;
-      final typeName = superName.split("__as").last.split("_").first;
+      final superNameParts = superName.split("__as");
+      final baseFragmentName = superNameParts.first;
+      final typeNameParts = superNameParts.last.split("_");
+      final typeName = typeNameParts.first;
+
+      // keep the infix so this works with multiple levels of nested, named fragments
+      final fieldParts = typeNameParts.sublist(1).toList(growable: true);
+      fieldParts.add(fieldKey);
+      final fieldPath = fieldParts.join("_");
 
       // Check for nested interface from named fragment
       final potentialNestedName =
-          "${baseFragmentName}__as${typeName}_${fieldKey}";
+          "${baseFragmentName}__as${typeName}_${fieldPath}";
 
       if (fragmentMap.containsKey(superName)) {
         result[potentialNestedName] = SourceSelections(
